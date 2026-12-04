@@ -4,7 +4,7 @@
 
 locals {
   name   = "test-eks-cluster"
-  region = "us-east-1"
+  region = "ca-central-1"
 }
 
 module "addons" {

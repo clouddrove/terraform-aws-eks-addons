@@ -1,5 +1,5 @@
 locals {
-  region          = "us-east-1"
+  region          = "ca-central-1"
   name            = "helm-addons"
   environment     = "test"
   cluster_version = "1.36"
