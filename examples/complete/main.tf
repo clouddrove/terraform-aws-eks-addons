@@ -172,7 +172,7 @@ module "vpc" {
 
 module "subnets" {
   source  = "clouddrove/subnet/aws"
-  version = "2.0.3"
+  version = "2.0.4"
 
   name                = "${local.name}-subnet"
   environment         = local.environment
