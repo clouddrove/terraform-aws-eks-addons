@@ -48,7 +48,7 @@ module "addons" {
   grafana_extra_configs = var.grafana_extra_configs
 
   # -- External Secrets
-  external_secrets             = true
+  external_secrets             = false
   external_secrets_helm_config = { values = [file("./config/external-secret/override-values.yaml")] }
   external_secrets_manifests = {
     external_secrets_secret_store_file_path = ["./config/external-secret/secret-store.yaml"]
