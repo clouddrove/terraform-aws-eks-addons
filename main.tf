@@ -107,6 +107,7 @@ module "external_secrets" {
   account_id                     = data.aws_caller_identity.current.account_id
   external_secrets_extra_configs = var.external_secrets_extra_configs
   iampolicy_json_content         = var.external_secrets_iampolicy_json_content
+  external_secrets_manifests     = var.external_secrets_manifests
 }
 
 module "ingress_nginx" {

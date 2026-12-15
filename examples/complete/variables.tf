@@ -291,3 +291,15 @@ variable "kube_prometheus_stack_manifests" {
     ]
   }
 }
+
+variable "external_secrets_manifests" {
+  type = object({
+    kube_prometheus_stack_virtualservice_file_path = list(string)
+  })
+  default = {
+    kube_prometheus_stack_virtualservice_file_path = [
+      "./config/external-secret/secret-store.yaml",
+      "./config/external-secret/external-secret.yaml"
+    ]
+  }
+}

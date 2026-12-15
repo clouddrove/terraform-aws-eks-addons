@@ -47,12 +47,19 @@ module "addons" {
   grafana_manifests     = var.grafana_manifests
   grafana_extra_configs = var.grafana_extra_configs
 
+  # -- External Secrets
+  external_secrets             = true
+  external_secrets_helm_config = { values = [file("./config/external-secret/override-values.yaml")] }
+  external_secrets_manifests = {
+    external_secrets_secret_store_file_path = ["./config/external-secret/secret-store.yaml"]
+    external_secrets_file_path              = ["./config/external-secret/external-secret.yaml"]
+  }
+
   # -- Addons with mandatory variable
-  istio_ingress    = false
-  istio_manifests  = var.istio_manifests
-  kiali_server     = false
-  kiali_manifests  = var.kiali_manifests
-  external_secrets = false
+  istio_ingress   = false
+  istio_manifests = var.istio_manifests
+  kiali_server    = false
+  kiali_manifests = var.kiali_manifests
 
   # -- Path of override-values.yaml file
   metrics_server_helm_config                     = { values = [file("./config/override-metrics-server.yaml")] }
@@ -65,7 +72,6 @@ module "addons" {
   calico_tigera_helm_config                      = { values = [file("./config/calico-tigera-values.yaml")] }
   istio_ingress_helm_config                      = { values = [file("./config/istio/override-values.yaml")] }
   kiali_server_helm_config                       = { values = [file("./config/kiali/override-values.yaml")] }
-  external_secrets_helm_config                   = { values = [file("./config/external-secret/override-values.yaml")] }
   ingress_nginx_helm_config                      = { values = [file("./config/override-ingress-nginx.yaml")] }
   kubeclarity_helm_config                        = { values = [file("./config/override-kubeclarity.yaml")] }
   fluent_bit_helm_config                         = { values = [file("./config/override-fluent-bit.yaml")] }
@@ -116,7 +122,6 @@ module "addons" {
   certification_manager_extra_configs          = var.certification_manager_extra_configs
   loki_extra_configs                           = var.loki_extra_configs
   jaeger_extra_configs                         = var.jaeger_extra_configs
-  external_secrets_extra_configs               = var.external_secrets_extra_configs
   filebeat_extra_configs                       = var.filebeat_extra_configs
   reloader_extra_configs                       = var.reloader_extra_configs
   external_dns_extra_configs                   = var.external_dns_extra_configs
@@ -178,7 +183,7 @@ module "subnets" {
   environment         = local.environment
   nat_gateway_enabled = true
   single_nat_gateway  = true
-  availability_zones  = ["${local.region}a", "${local.region}b", "${local.region}c"]
+  availability_zones  = ["${local.region}b", "${local.region}d"]
   vpc_id              = module.vpc.vpc_id
   type                = "public-private"
   igw_id              = module.vpc.igw_id
@@ -361,7 +366,7 @@ module "eks" {
       instance_types       = ["t3.medium"]
     }
   }
-  apply_config_map_aws_auth = true
+  apply_config_map_aws_auth = false
   map_additional_iam_users = [
     {
       userarn  = "arn:aws:iam::123456789012:user/hello@clouddrove.com"
