@@ -1,3 +1,22 @@
+# ------------------------------------------------------------------------------
+# Resources
+# ------------------------------------------------------------------------------
+
+locals {
+  region          = "ca-central-1"
+  name            = "helm-addons"
+  environment     = "test"
+  cluster_version = "1.36"
+  vpc_cidr        = "10.0.0.0/16"
+  azs             = slice(data.aws_availability_zones.available.names, 0, 3)
+  tags = {
+    Name        = local.name
+    Environment = local.environment
+    GithubRepo  = "terraform-helm-eks-addons"
+    GithubOrg   = "clouddrove"
+  }
+}
+
 ################################################################################
 ## ADDON MODULE CALL
 ################################################################################
@@ -39,10 +58,12 @@ module "addons" {
   kube_prometheus_stack               = false # Requires aws_ebs_csi_driver
   kube_prometheus_stack_helm_config   = { values = [file("./config/kube-prometheus-stack/override-kube-prometheus-stack.yaml")] }
   kube_prometheus_stack_extra_configs = var.kube_prometheus_stack_extra_configs
-  kube_prometheus_stack_manifests = [
-    "./config/kube-prometheus-stack/grafana-virtualservice.yaml",
-    "./config/kube-prometheus-stack/prometheus-virtualservice.yaml"
-  ]
+  kube_prometheus_stack_manifests = {
+    kube_prometheus_stack_virtualservice_file_path = [
+      "./config/kube-prometheus-stack/grafana-virtualservice.yaml",
+      "./config/kube-prometheus-stack/prometheus-virtualservice.yaml"
+    ]
+  }
 
   # Grafana Deployment
   grafana               = false
