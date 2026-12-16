@@ -290,13 +290,6 @@ variable "kube_prometheus_stack_manifests" {
 }
 
 # ----------------------- EXTERNAL SECRETS -----------------------------
-variable "kube_prometheus_stack_extra_configs" {
-  type = any
-  default = {
-    atomic = true
-  }
-}
-
 variable "external_secrets_manifests" {
   description = "File paths of the SecretStore and ExternalSecret manifests"
   type = object({
