@@ -285,9 +285,19 @@ variable "kube_prometheus_stack_manifests" {
     kube_prometheus_stack_virtualservice_file_path = list(string)
   })
   default = {
-    kube_prometheus_stack_virtualservice_file_path = [
-      "./config/kube-prometheus-stack/grafana-virtualservice.yaml",
-      "./config/kube-prometheus-stack/prometheus-virtualservice.yaml"
-    ]
+    kube_prometheus_stack_virtualservice_file_path = []
+  }
+}
+
+# ----------------------- EXTERNAL SECRETS -----------------------------
+variable "external_secrets_manifests" {
+  description = "File paths of the SecretStore and ExternalSecret manifests"
+  type = object({
+    external_secrets_secret_store_file_path = list(string)
+    external_secrets_file_path              = list(string)
+  })
+  default = {
+    external_secrets_secret_store_file_path = []
+    external_secrets_file_path              = []
   }
 }

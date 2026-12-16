@@ -3,7 +3,7 @@ locals {
     default_helm_config = {
       name                       = try(var.istio_ingress_extra_configs.istiobase_release_name, "base")
       chart                      = "base"
-      repository                 = try(var.istio_ingress_extra_configs.istiobase_repository, "https://istio-release.storage.googleapis.com/charts")
+      repository                 = try(var.istio_ingress_extra_configs.istiobase_repository, "https://blob.istio.io/istio-release/charts")
       version                    = try(var.istio_ingress_extra_configs.istiobase_version, "1.18.0")
       namespace                  = try(var.istio_ingress_extra_configs.namespace, "istio-system")
       create_namespace           = try(var.istio_ingress_extra_configs.create_namespace, true)
@@ -38,7 +38,7 @@ locals {
     default_helm_config = {
       name                       = try(var.istio_ingress_extra_configs.istiod_release_name, "istiod")
       chart                      = "istiod"
-      repository                 = try(var.istio_ingress_extra_configs.istiod_repository, "https://istio-release.storage.googleapis.com/charts")
+      repository                 = try(var.istio_ingress_extra_configs.istiod_repository, "https://blob.istio.io/istio-release/charts")
       version                    = try(var.istio_ingress_extra_configs.istiod_version, "1.18.0")
       namespace                  = try(var.istio_ingress_extra_configs.namespace, "istio-system")
       create_namespace           = try(var.istio_ingress_extra_configs.create_namespace, true)
@@ -72,7 +72,7 @@ locals {
   default_helm_config = {
     name                       = try(var.istio_ingress_extra_configs.name, "istio-ingressgateway")
     chart                      = try(var.istio_ingress_extra_configs.chart, "gateway")
-    repository                 = try(var.istio_ingress_extra_configs.repository, "https://istio-release.storage.googleapis.com/charts")
+    repository                 = try(var.istio_ingress_extra_configs.repository, "https://blob.istio.io/istio-release/charts")
     version                    = try(var.istio_ingress_extra_configs.version, "1.18.0")
     namespace                  = try(var.istio_ingress_extra_configs.namespace, "istio-system")
     create_namespace           = try(var.istio_ingress_extra_configs.create_namespace, true)
