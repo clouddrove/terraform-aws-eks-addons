@@ -220,25 +220,3 @@ variable "kube_prometheus_stack_extra_configs" {
     atomic = true
   }
 }
-
-variable "kube_prometheus_stack_manifests" {
-  type = object({
-    kube_prometheus_stack_virtualservice_file_path = list(string)
-  })
-  default = {
-    kube_prometheus_stack_virtualservice_file_path = []
-  }
-}
-
-# ----------------------- EXTERNAL SECRETS -----------------------------
-variable "external_secrets_manifests" {
-  description = "File paths of the SecretStore and ExternalSecret manifests"
-  type = object({
-    external_secrets_secret_store_file_path = list(string)
-    external_secrets_file_path              = list(string)
-  })
-  default = {
-    external_secrets_secret_store_file_path = []
-    external_secrets_file_path              = []
-  }
-}
