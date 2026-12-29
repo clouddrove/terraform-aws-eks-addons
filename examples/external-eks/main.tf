@@ -39,8 +39,13 @@ module "addons" {
   # Kube Prometheus Stack
   kube_prometheus_stack               = true # Requires aws_ebs_csi_driver
   kube_prometheus_stack_helm_config   = { values = [file("./config/kube-prometheus-stack/override-kube-prometheus-stack.yaml")] }
-  kube_prometheus_stack_manifests     = var.kube_prometheus_stack_manifests
   kube_prometheus_stack_extra_configs = var.kube_prometheus_stack_extra_configs
+  kube_prometheus_stack_manifests = {
+    kube_prometheus_stack_virtualservice_file_path = [
+      "./config/kube-prometheus-stack/grafana-virtualservice.yaml",
+      "./config/kube-prometheus-stack/prometheus-virtualservice.yaml"
+    ]
+  }
 
   # Grafana Deployment
   grafana               = true
@@ -48,12 +53,19 @@ module "addons" {
   grafana_manifests     = var.grafana_manifests
   grafana_extra_configs = var.grafana_extra_configs
 
+  # -- External Secrets
+  external_secrets             = false
+  external_secrets_helm_config = { values = [file("./config/external-secret/override-values.yaml")] }
+  external_secrets_manifests = {
+    external_secrets_secret_store_file_path = ["./config/external-secret/secret-store.yaml"]
+    external_secrets_file_path              = ["./config/external-secret/external-secret.yaml"]
+  }
+
   # -- Addons with mandatory variable
-  istio_ingress    = true
-  istio_manifests  = var.istio_manifests
-  kiali_server     = true
-  kiali_manifests  = var.kiali_manifests
-  external_secrets = true
+  istio_ingress   = true
+  istio_manifests = var.istio_manifests
+  kiali_server    = true
+  kiali_manifests = var.kiali_manifests
 
   # -- Path of override-values.yaml file
   metrics_server_helm_config                     = { values = [file("./config/override-metrics-server.yaml")] }
@@ -66,7 +78,6 @@ module "addons" {
   calico_tigera_helm_config                      = { values = [file("./config/calico-tigera-values.yaml")] }
   istio_ingress_helm_config                      = { values = [file("./config/istio/override-values.yaml")] }
   kiali_server_helm_config                       = { values = [file("./config/kiali/override-values.yaml")] }
-  external_secrets_helm_config                   = { values = [file("./config/external-secret/override-values.yaml")] }
   ingress_nginx_helm_config                      = { values = [file("./config/override-ingress-nginx.yaml")] }
   kubeclarity_helm_config                        = { values = [file("./config/override-kubeclarity.yaml")] }
   fluent_bit_helm_config                         = { values = [file("./config/override-fluent-bit.yaml")] }

@@ -101,3 +101,15 @@ module "secrets_manager" {
     }
   ]
 }
+
+resource "kubectl_manifest" "external_secrets_secret_store" {
+  count      = length(var.external_secrets_manifests.external_secrets_secret_store_file_path)
+  depends_on = [module.helm_addon]
+  yaml_body  = file(var.external_secrets_manifests.external_secrets_secret_store_file_path[count.index])
+}
+
+resource "kubectl_manifest" "external_secrets_external_secret" {
+  count      = length(var.external_secrets_manifests.external_secrets_file_path)
+  depends_on = [kubectl_manifest.external_secrets_secret_store]
+  yaml_body  = file(var.external_secrets_manifests.external_secrets_file_path[count.index])
+}

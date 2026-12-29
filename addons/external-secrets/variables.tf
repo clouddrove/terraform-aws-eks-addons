@@ -40,3 +40,15 @@ variable "iampolicy_json_content" {
   type        = string
   default     = null
 }
+
+variable "external_secrets_manifests" {
+  description = "File paths of the SecretStore and ExternalSecret manifests to apply"
+  type = object({
+    external_secrets_secret_store_file_path = list(string)
+    external_secrets_file_path              = list(string)
+  })
+  default = {
+    external_secrets_secret_store_file_path = []
+    external_secrets_file_path              = []
+  }
+}

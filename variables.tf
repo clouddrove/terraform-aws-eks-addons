@@ -266,6 +266,18 @@ variable "external_secrets_iampolicy_json_content" {
   default     = null
 }
 
+variable "external_secrets_manifests" {
+  description = "File paths of the SecretStore and ExternalSecret manifests"
+  type = object({
+    external_secrets_secret_store_file_path = list(string)
+    external_secrets_file_path              = list(string)
+  })
+  default = {
+    external_secrets_secret_store_file_path = []
+    external_secrets_file_path              = []
+  }
+}
+
 #------------------ INGRESS NGINX -------------------------
 variable "ingress_nginx" {
   description = "Enable ingress nginx add-on"
